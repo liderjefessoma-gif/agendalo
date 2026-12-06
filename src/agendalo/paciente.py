@@ -1,3 +1,6 @@
+from datetime import date
+
+from agendalo.excepciones import DatoInvalidoError
 from agendalo.persona import Persona
 
 
@@ -9,7 +12,16 @@ class Paciente(Persona):
         self.dni = dni
         self.telefono = telefono
         self.fecha_nacimiento = fecha_nacimiento
+        self.validar()
 
     def describir(self):
         """Devuelve, por ejemplo: Ana María Quispe Rojas (DNI 45678912)."""
         return f"{self.nombre_completo()} (DNI {self.dni})"
+
+    def validar(self):
+        """Reglas del paciente: DNI de 8 dígitos y fecha de nacimiento que no sea futura."""
+        if len(self.dni) != 8 or not self.dni.isdigit():
+            raise DatoInvalidoError(">> Error: el DNI debe tener 8 dígitos numéricos. Intente de nuevo.")
+        if self.fecha_nacimiento > date.today():
+            raise DatoInvalidoError(">> Error: la fecha de nacimiento no puede ser futura.")
+

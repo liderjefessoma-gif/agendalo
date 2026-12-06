@@ -15,3 +15,7 @@ class Persona(ABC):
     @abstractmethod
     def describir(self):
         """Devuelve el texto con el que el programa presenta a la persona."""
+
+    @abstractmethod
+    def validar(self):
+        """Revisa las reglas propias de cada tipo de persona. Lanza DatoInvalidoError si alguna falla."""
