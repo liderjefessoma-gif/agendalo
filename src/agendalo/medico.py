@@ -2,6 +2,7 @@ from datetime import datetime, timedelta
 
 from agendalo.excepciones import DatoInvalidoError
 from agendalo.persona import Persona
+from agendalo.reportable import Reportable
 
 ESPECIALIDADES = {
     "1": "Medicina general",
@@ -21,7 +22,7 @@ DIAS = {
 LETRAS_DE_LA_SEMANA = ["L", "M", "X", "J", "V", "S", "D"]
 
 
-class Medico(Persona):
+class Medico(Persona, Reportable):
     """Un médico de la clínica, con su especialidad y su horario de atención."""
 
     def __init__(self, cmp, nombres, apellidos, especialidad, dias, hora_inicio, hora_fin):
@@ -77,6 +78,10 @@ class Medico(Persona):
         minutos_fin = self.__hora_fin.hour * 60 + self.__hora_fin.minute
         horas_por_dia = (minutos_fin - minutos_inicio) / 60
         return len(self.__dias) * horas_por_dia
+
+    def generar_reporte(self):
+        """Devuelve, por ejemplo: Médico Luis Fernández Soto | Cardiología | 25.0 h por semana."""
+        return f"Médico {self.nombre_completo()} | {self.__especialidad} | {self.horas_semanales():.1f} h por semana"
 
     def horario_en_texto(self):
         """Devuelve, por ejemplo: 08:00 a 13:00."""

@@ -13,6 +13,7 @@ from agendalo.hu05 import datos_ejemplo as datos_hu05
 from agendalo.hu05.pantalla import pantalla_cancelar_cita
 from agendalo.hu06 import datos_ejemplo as datos_hu06
 from agendalo.hu06.pantalla import pantalla_historial_paciente
+from agendalo.reportable import Reportable
 
 ERROR_OPCION_MENU = ">> Error: opción no válida. Elija un número del menú."
 
@@ -88,6 +89,8 @@ def mostrar_pruebas(clinica):
     datos_hu05.mostrar_pruebas(clinica)
     datos_hu06.mostrar_pruebas(clinica)
     mostrar_personas(clinica)
+    mostrar_reportes(clinica.medicos + clinica.citas)
+    mostrar_interfaz_sin_objetos()
 
 
 def mostrar_personas(clinica):
@@ -95,6 +98,22 @@ def mostrar_personas(clinica):
     print("===== PERSONAS DE LA CLÍNICA (POLIMORFISMO) =====")
     for persona in clinica.listar_personas():
         print(f"- {persona.describir()}")
+
+
+def mostrar_reportes(lista):
+    """Polimorfismo por interfaz: recorre médicos y citas en una sola lista y llama al mismo método generar_reporte()."""
+    print("===== REPORTES DE MÉDICOS Y CITAS (INTERFAZ REPORTABLE) =====")
+    for objeto in lista:
+        print(f"- {objeto.generar_reporte()}")
+
+
+def mostrar_interfaz_sin_objetos():
+    """Muestra que no se puede crear un objeto de la interfaz Reportable, porque solo tiene métodos abstractos."""
+    print("Crear un objeto Reportable directamente:")
+    try:
+        Reportable()
+    except TypeError:
+        print(">> Error: Reportable es una interfaz; no se pueden crear objetos de ella.")
 
 
 def principal():
@@ -267,4 +286,17 @@ DNI 47777777, paciente sin citas:
 - Jorge Salas Medina (DNI 41234567)
 - Rosa Lara Díaz (DNI 47777777)
 - Luz Paredes Ríos (DNI 48888888)
+===== REPORTES DE MÉDICOS Y CITAS (INTERFAZ REPORTABLE) =====
+- Médico Luis Fernández Soto | Cardiología | 25.0 h por semana
+- Médico Ana Ríos Paredes | Pediatría | 13.5 h por semana
+- Médico Carmen Ruiz Paz | Medicina general | 25.0 h por semana
+- Cita C0001 | 08/12/2026 09:00 | Ana María Quispe Rojas | Dr. Luis Fernández Soto | Cancelada
+- Cita C0002 | 08/12/2026 11:00 | Jorge Salas Medina | Dr. Luis Fernández Soto | Reservada
+- Cita C0003 | 08/12/2026 14:00 | Jorge Salas Medina | Dr. Ana Ríos Paredes | Cancelada
+- Cita C0004 | 08/12/2026 15:00 | Ana María Quispe Rojas | Dr. Ana Ríos Paredes | Reservada
+- Cita C0005 | 08/12/2026 16:00 | Jorge Salas Medina | Dr. Carmen Ruiz Paz | Reservada
+- Cita C0006 | 08/12/2026 09:00 | Jorge Salas Medina | Dr. Luis Fernández Soto | Reservada
+- Cita C0007 | 08/12/2026 08:00 | Ana María Quispe Rojas | Dr. Luis Fernández Soto | Reservada
+Crear un objeto Reportable directamente:
+>> Error: Reportable es una interfaz; no se pueden crear objetos de ella.
 '''
