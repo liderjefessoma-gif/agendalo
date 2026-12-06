@@ -75,6 +75,14 @@ def mostrar_pruebas(clinica):
     datos_hu03.mostrar_pruebas(clinica)
     datos_hu04.mostrar_pruebas(clinica)
     datos_hu05.mostrar_pruebas(clinica)
+    mostrar_personas(clinica)
+
+
+def mostrar_personas(clinica):
+    """Polimorfismo: recorre médicos y pacientes en una sola lista y llama al mismo método describir()."""
+    print("===== PERSONAS DE LA CLÍNICA (POLIMORFISMO) =====")
+    for persona in clinica.listar_personas():
+        print(f"- {persona.describir()}")
 
 
 def principal():

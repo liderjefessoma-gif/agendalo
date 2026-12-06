@@ -4,7 +4,10 @@ ATENDIDA = "Atendida"
 
 
 class Cita:
-    """Una cita de un paciente con un médico, en una fecha y hora."""
+    """Una cita de un paciente con un médico, en una fecha y hora.
+
+    Relaciones: se asocia con un médico y un paciente (los usa, pero no es su dueña).
+    """
 
     def __init__(self, codigo, paciente, medico, fecha_hora):
         self.codigo = codigo

@@ -17,7 +17,10 @@ ERROR_CANCELAR_NO_RESERVADA = '>> Error: solo se cancelan citas en estado "Reser
 
 
 class Clinica:
-    """Guarda en memoria los médicos, los pacientes y las citas."""
+    """Guarda en memoria los médicos, los pacientes y las citas.
+
+    Relaciones: agrega médicos y pacientes (se crean fuera y se registran aquí) y compone las citas (solo reservar_cita las crea).
+    """
 
     def __init__(self):
         self.medicos = []
@@ -53,6 +56,10 @@ class Clinica:
                 return paciente
 
         return None
+
+    def listar_personas(self):
+        """Devuelve médicos y pacientes en una sola lista de Persona."""
+        return self.medicos + self.pacientes
 
     def buscar_cita(self, codigo):
         """Devuelve la cita con ese código, o None si no existe."""
