@@ -45,6 +45,7 @@ Deberías ver:
      - Miércoles
      - Viernes
    Horario: de 09:00 a 12:30
+   Horas de atención por semana: 10.5 h
 ```
 
 ### 2. ¿Rechaza un CMP que no tiene 6 números?
@@ -113,8 +114,8 @@ Deberías ver:
 ### 10. ¿Solo el Administrador ve "Registrar médico"?
 
 - En la pantalla de inicio escribe `1` (Admisión).
-- Deberías ver un menú con solo `0. Volver al inicio`, sin "Registrar médico".
-- Escribe `0` para volver y prueba con `2` (Médico): tampoco aparece.
+- Deberías ver `1. Registrar paciente`, `3. Reservar cita`, `4. Reprogramar cita`, `5. Cancelar cita` y `0. Volver al inicio`, sin "Registrar médico".
+- Escribe `0` para volver y prueba con `2` (Médico): ves `6. Consultar historial del paciente` y `0. Volver al inicio`; tampoco aparece "Registrar médico".
 - Escribe `0` y luego `3` (Administrador): aquí sí aparece `2. Registrar médico`.
 
 ### 11. ¿Vuelve al menú con Enter después de registrar?
