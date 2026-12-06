@@ -1,0 +1,32 @@
+from datetime import datetime, time
+
+from agendalo.cita import ATENDIDA
+from agendalo.clinica import ERROR_HORARIO_OCUPADO, ERROR_PACIENTE_OCUPADO
+from agendalo.hu03.datos_ejemplo import proximo_martes
+
+
+def mostrar_pruebas(clinica):
+    """Prueba las reglas de estado de las citas que no dependen de una sola historia."""
+    print("===== ESTADOS DE LAS CITAS: PRUEBAS DE DOMINIO =====")
+    martes = proximo_martes()
+    luz = clinica.buscar_paciente("48888888")
+    jorge = clinica.buscar_paciente("41234567")
+    carmen = clinica.buscar_medico("072345")
+    ana_rios = clinica.buscar_medico("061234")
+
+    print("----- Una cita Atendida sigue bloqueando su horario -----")
+    cita = clinica.reservar_cita(luz, carmen, datetime.combine(martes, time(17, 0)))
+    cita.estado = ATENDIDA
+    print(f"{cita.codigo} de Luz con la Dra. Carmen a las 17:00, marcada como {cita.estado}.")
+
+    print("Jorge con la Dra. Carmen a las 17:00:")
+    try:
+        clinica.reservar_cita(jorge, carmen, datetime.combine(martes, time(17, 0)))
+    except ValueError as error:
+        print(error)
+
+    print("Luz con la Dra. Ana Ríos a las 17:00:")
+    try:
+        clinica.reservar_cita(luz, ana_rios, datetime.combine(martes, time(17, 0)))
+    except ValueError as error:
+        print(error)

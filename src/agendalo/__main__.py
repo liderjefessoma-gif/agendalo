@@ -13,6 +13,7 @@ from agendalo.hu05 import datos_ejemplo as datos_hu05
 from agendalo.hu05.pantalla import pantalla_cancelar_cita
 from agendalo.hu06 import datos_ejemplo as datos_hu06
 from agendalo.hu06.pantalla import pantalla_historial_paciente
+from agendalo.pruebas_de_citas import mostrar_pruebas as mostrar_pruebas_de_citas
 from agendalo.reportable import Reportable
 
 ERROR_OPCION_MENU = ">> Error: opción no válida. Elija un número del menú."
@@ -88,6 +89,7 @@ def mostrar_pruebas(clinica):
     datos_hu04.mostrar_pruebas(clinica)
     datos_hu05.mostrar_pruebas(clinica)
     datos_hu06.mostrar_pruebas(clinica)
+    mostrar_pruebas_de_citas(clinica)
     mostrar_personas(clinica)
     mostrar_reportes(clinica.medicos + clinica.citas)
     mostrar_interfaz_sin_objetos()

@@ -109,21 +109,21 @@ class Clinica:
         return None
 
     def medico_ocupado(self, medico, fecha_hora, cita_a_ignorar=None):
-        """Dice si el médico ya tiene una cita reservada en esa fecha y hora."""
+        """Dice si el médico ya tiene una cita no cancelada (Reservada o Atendida) en esa fecha y hora."""
         for cita in self.citas:
             if cita is cita_a_ignorar:
                 continue
-            if cita.estado == RESERVADA and cita.medico is medico and cita.fecha_hora == fecha_hora:
+            if cita.estado != CANCELADA and cita.medico is medico and cita.fecha_hora == fecha_hora:
                 return True
 
         return False
 
     def paciente_ocupado(self, paciente, fecha_hora, cita_a_ignorar=None):
-        """Dice si el paciente ya tiene una cita reservada en esa fecha y hora."""
+        """Dice si el paciente ya tiene una cita no cancelada (Reservada o Atendida) en esa fecha y hora."""
         for cita in self.citas:
             if cita is cita_a_ignorar:
                 continue
-            if cita.estado == RESERVADA and cita.paciente is paciente and cita.fecha_hora == fecha_hora:
+            if cita.estado != CANCELADA and cita.paciente is paciente and cita.fecha_hora == fecha_hora:
                 return True
 
         return False
