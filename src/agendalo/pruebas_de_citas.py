@@ -62,3 +62,9 @@ def mostrar_pruebas(clinica):
         cita.estado = CANCELADA
     except AttributeError:
         print(f">> Error: el estado es de solo lectura. Sigue siendo {cita.estado}.")
+
+    print(f"La fecha de {cita.codigo} no se cambia por fuera de la clase:")
+    try:
+        cita.fecha_hora = datetime.combine(martes, time(18, 0))
+    except AttributeError:
+        print(f">> Error: la fecha es de solo lectura; solo cambia con reprogramar(). Sigue siendo {cita.fecha_hora.strftime('%H:%M')}.")

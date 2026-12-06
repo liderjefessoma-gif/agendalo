@@ -16,11 +16,31 @@ class Cita(Reportable):
     """
 
     def __init__(self, codigo, paciente, medico, fecha_hora):
-        self.codigo = codigo
-        self.paciente = paciente
-        self.medico = medico
-        self.fecha_hora = fecha_hora
+        self.__codigo = codigo
+        self.__paciente = paciente
+        self.__medico = medico
+        self.__fecha_hora = fecha_hora
         self.__estado = RESERVADA
+
+    @property
+    def codigo(self):
+        """Devuelve el código de la cita, por ejemplo C0001."""
+        return self.__codigo
+
+    @property
+    def paciente(self):
+        """Devuelve el paciente de la cita."""
+        return self.__paciente
+
+    @property
+    def medico(self):
+        """Devuelve el médico de la cita."""
+        return self.__medico
+
+    @property
+    def fecha_hora(self):
+        """Devuelve la fecha y hora. Es de solo lectura: cambia solo con reprogramar()."""
+        return self.__fecha_hora
 
     @property
     def estado(self):
@@ -40,7 +60,7 @@ class Cita(Reportable):
     def reprogramar(self, nueva_fecha_hora):
         """Transición Reservada → Reservada, con otra fecha y hora."""
         self.revisar_que_este_reservada()
-        self.fecha_hora = nueva_fecha_hora
+        self.__fecha_hora = nueva_fecha_hora
 
     def atender(self):
         """Transición Reservada → Atendida. Todavía no tiene pantalla: la usarán HU08 y las pruebas."""

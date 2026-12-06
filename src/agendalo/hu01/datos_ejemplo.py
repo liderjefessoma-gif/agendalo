@@ -69,3 +69,9 @@ def mostrar_pruebas(clinica):
         Paciente("4567891", "Pedro", "Lara Díaz", "933333333", date(2000, 1, 1))
     except AgendaloError as error:
         print(error)
+
+    print("DNI de Luz cambiado después del registro:")
+    try:
+        luz.dni = "11111111"
+    except AttributeError:
+        print(f">> Error: el DNI es de solo lectura. Sigue siendo {luz.dni}.")
