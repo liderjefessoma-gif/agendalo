@@ -133,11 +133,29 @@ if __name__ == "__main__":
 '''
 ZONA DE PRUEBAS
 Prueba automática del sistema.
+===== HU01 REGISTRAR PACIENTE: DATOS DE EJEMPLO =====
+----- Registro válido -----
+>> Paciente registrado: Luz Paredes Ríos (DNI 48888888)
+----- Casos rechazados -----
+DNI con 4 dígitos:
+>> Error: el DNI debe tener 8 dígitos numéricos. Intente de nuevo.
+Nombres vacíos:
+>> Error: ingrese nombres y apellidos.
+Teléfono con 6 dígitos:
+>> Error: el teléfono debe tener 9 dígitos numéricos.
+Fecha de nacimiento 1995-05-05:
+>> Error: la fecha debe tener el formato DD/MM/AAAA.
+Fecha de nacimiento 01/01/2099:
+>> Error: la fecha de nacimiento no puede ser futura.
+DNI 45678912, ya registrado:
+>> Error: el DNI ya está registrado. Ingrese otro DNI.
+Paciente creado sin pasar por la pantalla, con DNI de 7 dígitos:
+>> Error: el DNI debe tener 8 dígitos numéricos. Intente de nuevo.
 ===== HU02 REGISTRAR MÉDICO: DATOS DE EJEMPLO =====
 Médicos de ejemplo registrados:
-- Dr. Luis Fernández Soto — Cardiología (CMP 054321)
-- Dr. Ana Ríos Paredes — Pediatría (CMP 061234)
-- Dr. Carmen Ruiz Paz — Medicina general (CMP 072345)
+- Dr. Luis Fernández Soto — Cardiología (CMP 054321) — 25.0 h por semana
+- Dr. Ana Ríos Paredes — Pediatría (CMP 061234) — 13.5 h por semana
+- Dr. Carmen Ruiz Paz — Medicina general (CMP 072345) — 25.0 h por semana
 ----- Casos rechazados -----
 CMP con 5 dígitos:
 >> Error: el CMP debe tener 6 dígitos numéricos. Intente de nuevo.
@@ -153,18 +171,24 @@ Hora 08:15:
 >> Error: la hora debe tener el formato HH:MM, en :00 o :30.
 Hora de fin 07:00 con inicio 08:00:
 >> Error: la hora de inicio debe ser menor que la hora de fin.
+Médico creado sin pasar por la pantalla, con hora de fin antes del inicio:
+>> Error: la hora de inicio debe ser menor que la hora de fin.
+CMP 054321 cambiado después del registro:
+>> Error: el CMP es de solo lectura. Sigue siendo 054321.
 ===== HU03 RESERVAR CITA: DATOS DE EJEMPLO =====
 Pacientes de ejemplo registrados:
 - Ana María Quispe Rojas (DNI 45678912)
 - Jorge Salas Medina (DNI 41234567)
+- Rosa Lara Díaz (DNI 47777777)
+- Luz Paredes Ríos (DNI 48888888)
 Citas de ejemplo:
-- C0001: 24/11/2026 09:00 — Dr. Luis Fernández Soto — Ana María Quispe Rojas (Reservada)
-- C0002: 24/11/2026 10:00 — Dr. Luis Fernández Soto — Jorge Salas Medina (Reservada)
-- C0003: 24/11/2026 14:00 — Dr. Ana Ríos Paredes — Jorge Salas Medina (Cancelada)
-- C0004: 24/11/2026 15:00 — Dr. Ana Ríos Paredes — Ana María Quispe Rojas (Reservada)
+- C0001: 08/12/2026 09:00 — Dr. Luis Fernández Soto — Ana María Quispe Rojas (Reservada)
+- C0002: 08/12/2026 10:00 — Dr. Luis Fernández Soto — Jorge Salas Medina (Reservada)
+- C0003: 08/12/2026 14:00 — Dr. Ana Ríos Paredes — Jorge Salas Medina (Cancelada)
+- C0004: 08/12/2026 15:00 — Dr. Ana Ríos Paredes — Ana María Quispe Rojas (Reservada)
 ----- Reserva válida -----
 >> Cita reservada. Código: C0005
-   24/11/2026 16:00 — Dr. Carmen Ruiz Paz
+   08/12/2026 16:00 — Dr. Carmen Ruiz Paz
 ----- Casos rechazados -----
 DNI con 4 dígitos:
 >> Error: el DNI debe tener 8 dígitos numéricos. Intente de nuevo.
@@ -184,7 +208,7 @@ Ana María con la Dra. Carmen a las 15:00, pero ya tiene C0004 a esa hora:
 >> Error: el paciente ya tiene una cita a esa hora.
 ===== HU04 REPROGRAMAR CITA: DATOS DE EJEMPLO =====
 ----- Reprogramación válida -----
-C0002 de 24/11/2026 10:00 a 24/11/2026 11:00:
+C0002 de 08/12/2026 10:00 a 08/12/2026 11:00:
 >> Cita C0002 reprogramada.
 ----- Casos rechazados -----
 Código C9999:
@@ -194,27 +218,53 @@ C0003, que está Cancelada:
 C0001 a las 11:00, ya ocupado por C0002:
 >> Error: horario ocupado. Elija uno de los horarios libres.
 Citas después de reprogramar:
-- C0001: 24/11/2026 09:00 — Dr. Luis Fernández Soto — Ana María Quispe Rojas (Reservada)
-- C0002: 24/11/2026 11:00 — Dr. Luis Fernández Soto — Jorge Salas Medina (Reservada)
-- C0003: 24/11/2026 14:00 — Dr. Ana Ríos Paredes — Jorge Salas Medina (Cancelada)
-- C0004: 24/11/2026 15:00 — Dr. Ana Ríos Paredes — Ana María Quispe Rojas (Reservada)
-- C0005: 24/11/2026 16:00 — Dr. Carmen Ruiz Paz — Jorge Salas Medina (Reservada)
+- C0001: 08/12/2026 09:00 — Dr. Luis Fernández Soto — Ana María Quispe Rojas (Reservada)
+- C0002: 08/12/2026 11:00 — Dr. Luis Fernández Soto — Jorge Salas Medina (Reservada)
+- C0003: 08/12/2026 14:00 — Dr. Ana Ríos Paredes — Jorge Salas Medina (Cancelada)
+- C0004: 08/12/2026 15:00 — Dr. Ana Ríos Paredes — Ana María Quispe Rojas (Reservada)
+- C0005: 08/12/2026 16:00 — Dr. Carmen Ruiz Paz — Jorge Salas Medina (Reservada)
 ===== HU05 CANCELAR CITA: DATOS DE EJEMPLO =====
 ----- Cancelación válida -----
 >> Cita C0001 cancelada. El horario quedó libre.
 El horario de C0001 se puede reservar otra vez:
 >> Cita reservada. Código: C0006
-   24/11/2026 09:00 — Dr. Luis Fernández Soto
+   08/12/2026 09:00 — Dr. Luis Fernández Soto
 ----- Casos rechazados -----
 Código C9999:
 >> Error: cita no encontrada.
 C0001 otra vez, que ya está Cancelada:
 >> Error: solo se cancelan citas en estado "Reservada".
 Citas después de cancelar:
-- C0001: 24/11/2026 09:00 — Dr. Luis Fernández Soto — Ana María Quispe Rojas (Cancelada)
-- C0002: 24/11/2026 11:00 — Dr. Luis Fernández Soto — Jorge Salas Medina (Reservada)
-- C0003: 24/11/2026 14:00 — Dr. Ana Ríos Paredes — Jorge Salas Medina (Cancelada)
-- C0004: 24/11/2026 15:00 — Dr. Ana Ríos Paredes — Ana María Quispe Rojas (Reservada)
-- C0005: 24/11/2026 16:00 — Dr. Carmen Ruiz Paz — Jorge Salas Medina (Reservada)
-- C0006: 24/11/2026 09:00 — Dr. Luis Fernández Soto — Jorge Salas Medina (Reservada)
+- C0001: 08/12/2026 09:00 — Dr. Luis Fernández Soto — Ana María Quispe Rojas (Cancelada)
+- C0002: 08/12/2026 11:00 — Dr. Luis Fernández Soto — Jorge Salas Medina (Reservada)
+- C0003: 08/12/2026 14:00 — Dr. Ana Ríos Paredes — Jorge Salas Medina (Cancelada)
+- C0004: 08/12/2026 15:00 — Dr. Ana Ríos Paredes — Ana María Quispe Rojas (Reservada)
+- C0005: 08/12/2026 16:00 — Dr. Carmen Ruiz Paz — Jorge Salas Medina (Reservada)
+- C0006: 08/12/2026 09:00 — Dr. Luis Fernández Soto — Jorge Salas Medina (Reservada)
+===== HU06 CONSULTAR HISTORIAL DEL PACIENTE: DATOS DE EJEMPLO =====
+----- Historial válido -----
+Se reserva C0007 a las 08:00, después de las otras citas; el historial la muestra primero.
+DNI 45678912:
+>> Paciente: Ana María Quispe Rojas — 36 años
+Fecha       Hora   Médico                   Especialidad      Estado
+08/12/2026  08:00  Luis Fernández Soto      Cardiología       Reservada
+08/12/2026  09:00  Luis Fernández Soto      Cardiología       Cancelada
+08/12/2026  15:00  Ana Ríos Paredes         Pediatría         Reservada
+Total de citas: 3
+----- Casos rechazados -----
+DNI con 4 dígitos:
+>> Error: el DNI debe tener 8 dígitos numéricos. Intente de nuevo.
+DNI no registrado (99999999):
+>> Error: paciente no encontrado. Verifique el DNI.
+DNI 47777777, paciente sin citas:
+>> Paciente: Rosa Lara Díaz — 25 años
+>> El paciente no tiene citas registradas.
+===== PERSONAS DE LA CLÍNICA (POLIMORFISMO) =====
+- Dr. Luis Fernández Soto — Cardiología
+- Dr. Ana Ríos Paredes — Pediatría
+- Dr. Carmen Ruiz Paz — Medicina general
+- Ana María Quispe Rojas (DNI 45678912)
+- Jorge Salas Medina (DNI 41234567)
+- Rosa Lara Díaz (DNI 47777777)
+- Luz Paredes Ríos (DNI 48888888)
 '''
