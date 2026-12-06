@@ -1,5 +1,6 @@
 from datetime import time
 
+from agendalo.excepciones import AgendaloError
 from agendalo.medico import Medico
 from agendalo.validaciones import (
     validar_cmp,
@@ -45,7 +46,7 @@ def mostrar_pruebas(clinica):
     print("===== HU02 REGISTRAR MÉDICO: DATOS DE EJEMPLO =====")
     print("Médicos de ejemplo registrados:")
     for medico in clinica.medicos:
-        print(f"- {medico.describir()} (CMP {medico.cmp})")
+        print(f"- {medico.describir()} (CMP {medico.cmp}) — {medico.horas_semanales():.1f} h por semana")
 
     print("----- Casos rechazados -----")
 
@@ -91,3 +92,16 @@ def mostrar_pruebas(clinica):
         validar_hora("07:00", time(8, 0))
     except ValueError as error:
         print(error)
+
+    print("Médico creado sin pasar por la pantalla, con hora de fin antes del inicio:")
+    try:
+        Medico("080808", "Rosa", "Quispe Lara", "Pediatría", ["L"], time(12, 0), time(8, 0))
+    except AgendaloError as error:
+        print(error)
+
+    print("CMP 054321 cambiado después del registro:")
+    luis = clinica.buscar_medico("054321")
+    try:
+        luis.cmp = "111111"
+    except AttributeError:
+        print(f">> Error: el CMP es de solo lectura. Sigue siendo {luis.cmp}.")
