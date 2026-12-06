@@ -3,7 +3,7 @@ from agendalo.validaciones import validar_dni
 
 
 def mostrar_historial(clinica, paciente):
-    """Muestra el nombre y la edad del paciente, y sus citas de la más antigua a la más reciente."""
+    """Muestra el nombre y la edad del paciente, sus citas de la más antigua a la más reciente y el resumen."""
     print(f">> Paciente: {paciente.nombre_completo()} — {paciente.edad()} años")
 
     historial = clinica.historial_del_paciente(paciente)
@@ -19,6 +19,13 @@ def mostrar_historial(clinica, paciente):
         print(f"{fecha:<12}{hora:<7}{medico:<25}{cita.medico.especialidad:<18}{cita.estado}")
 
     print(f"Total de citas: {len(historial)}")
+
+    resumen = clinica.resumen_del_historial(paciente)
+    print(
+        f"Resumen: {resumen['total']} citas | Reservadas: {resumen['reservadas']} | "
+        f"Atendidas: {resumen['atendidas']} | Canceladas: {resumen['canceladas']}"
+    )
+    print(f"Tasa de cancelación: {resumen['tasa_cancelacion']:.1f} %")
 
 
 def pantalla_historial_paciente(clinica):

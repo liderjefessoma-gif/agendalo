@@ -20,7 +20,8 @@
 5. Con un DNI registrado, muestra:
    - el nombre completo y la edad del paciente;
    - una tabla con sus citas, o un aviso si no tiene ninguna;
-   - el total de citas.
+   - el total de citas;
+   - un resumen con las citas por estado y la tasa de cancelación.
 6. Espera Enter para volver al menú.
 
 ### Ejemplo de lo que ve el médico
@@ -33,6 +34,8 @@ Fecha       Hora   Médico                   Especialidad      Estado
 08/12/2026  09:00  Luis Fernández Soto      Cardiología       Reservada
 08/12/2026  15:00  Ana Ríos Paredes         Pediatría         Reservada
 Total de citas: 2
+Resumen: 2 citas | Reservadas: 2 | Atendidas: 0 | Canceladas: 0
+Tasa de cancelación: 0.0 %
 Presione Enter para volver al menú.
 ```
 
@@ -52,6 +55,20 @@ Presione Enter para volver al menú.
 - **Regla:** cada fila muestra fecha, hora, médico, especialidad y estado.
 - **Regla:** no se muestran diagnósticos ni otros datos clínicos (Ley 29733, protección de datos personales).
 - Si el paciente no tiene citas: `>> El paciente no tiene citas registradas.`
+
+### Resumen y tasa de cancelación
+
+- Cuenta las citas del paciente por estado: Reservadas, Atendidas y Canceladas.
+- **Fórmula:** tasa de cancelación = citas canceladas ÷ total de citas × 100, con un decimal.
+- **Ejemplo:** 4 citas, de las que 1 está cancelada → 1 ÷ 4 × 100 = 25.0 %.
+
+```
+Resumen: 4 citas | Reservadas: 2 | Atendidas: 1 | Canceladas: 1
+Tasa de cancelación: 25.0 %
+```
+
+- Mide al paciente, no la agenda del médico: sirve para ver si un paciente suele cancelar.
+- Si el paciente no tiene citas, no se calcula: se muestra el aviso de que no tiene citas.
 
 ### Edad
 
@@ -73,4 +90,5 @@ Presione Enter para volver al menú.
 
 - Busca al paciente por DNI. Si no existe, muestra el error.
 - Lista las citas ordenadas por fecha, con médico, especialidad y estado.
+- Muestra un resumen por estado y la tasa de cancelación del paciente.
 - Solo el rol Médico ve esta opción.

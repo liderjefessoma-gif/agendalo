@@ -270,6 +270,8 @@ Fecha       Hora   Médico                   Especialidad      Estado
 08/12/2026  09:00  Luis Fernández Soto      Cardiología       Cancelada
 08/12/2026  15:00  Ana Ríos Paredes         Pediatría         Reservada
 Total de citas: 3
+Resumen: 3 citas | Reservadas: 2 | Atendidas: 0 | Canceladas: 1
+Tasa de cancelación: 33.3 %
 ----- Casos rechazados -----
 DNI con 4 dígitos:
 >> Error: el DNI debe tener 8 dígitos numéricos. Intente de nuevo.

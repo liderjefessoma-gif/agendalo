@@ -33,6 +33,8 @@ Fecha       Hora   Médico                   Especialidad      Estado
 <martes>    09:00  Luis Fernández Soto      Cardiología       Reservada
 <martes>    15:00  Ana Ríos Paredes         Pediatría         Reservada
 Total de citas: 2
+Resumen: 2 citas | Reservadas: 2 | Atendidas: 0 | Canceladas: 0
+Tasa de cancelación: 0.0 %
 ```
 
 ### 2. ¿Rechaza un DNI mal escrito?
@@ -67,3 +69,9 @@ Total de citas: 2
 - Primero cancela una cita: vuelve al inicio, entra a `1` (Admisión), elige `5` y cancela `C0001` con `S`.
 - Vuelve al inicio, entra a `2` (Médico), elige `6` y escribe `45678912`.
 - Deberías ver la cita de las 09:00 con estado `Cancelada`, antes que la de las 15:00.
+- Y el resumen con el cálculo (1 cancelada ÷ 2 citas × 100):
+
+```
+Resumen: 2 citas | Reservadas: 1 | Atendidas: 0 | Canceladas: 1
+Tasa de cancelación: 50.0 %
+```

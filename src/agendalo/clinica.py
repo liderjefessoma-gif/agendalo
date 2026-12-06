@@ -1,6 +1,6 @@
 from datetime import date, datetime
 
-from agendalo.cita import CANCELADA, RESERVADA, Cita
+from agendalo.cita import ATENDIDA, CANCELADA, RESERVADA, Cita
 from agendalo.excepciones import RegistroDuplicadoError
 
 ERROR_CMP_REPETIDO = ">> Error: el CMP ya está registrado. Ingrese otro CMP."
@@ -73,6 +73,32 @@ class Clinica:
                 historial.insert(posicion, cita)
 
         return historial
+
+    def resumen_del_historial(self, paciente):
+        """Cálculo: cuenta las citas del paciente por estado y su tasa de cancelación = canceladas ÷ total × 100."""
+        reservadas = 0
+        atendidas = 0
+        canceladas = 0
+        for cita in self.historial_del_paciente(paciente):
+            if cita.estado == RESERVADA:
+                reservadas = reservadas + 1
+            elif cita.estado == ATENDIDA:
+                atendidas = atendidas + 1
+            elif cita.estado == CANCELADA:
+                canceladas = canceladas + 1
+
+        total = reservadas + atendidas + canceladas
+        tasa_cancelacion = 0
+        if total > 0:
+            tasa_cancelacion = canceladas / total * 100
+
+        return {
+            "total": total,
+            "reservadas": reservadas,
+            "atendidas": atendidas,
+            "canceladas": canceladas,
+            "tasa_cancelacion": tasa_cancelacion,
+        }
 
     def buscar_cita(self, codigo):
         """Devuelve la cita con ese código, o None si no existe."""
