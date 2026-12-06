@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 
 from agendalo.excepciones import DatoInvalidoError
 from agendalo.medico import DIAS, ESPECIALIDADES
@@ -119,3 +119,22 @@ def validar_confirmacion(texto):
 
     raise ValueError(">> Error: responda S o N.")
 
+
+def validar_telefono(texto):
+    """Revisa que el teléfono tenga 9 dígitos y lo devuelve como texto."""
+    telefono = texto.strip()
+
+    if len(telefono) != 9 or not telefono.isdigit():
+        raise DatoInvalidoError(">> Error: el teléfono debe tener 9 dígitos numéricos.")
+
+    return telefono
+
+
+def validar_fecha_nacimiento(texto):
+    """Revisa una fecha DD/MM/AAAA que no sea futura y la devuelve como fecha."""
+    fecha = validar_fecha(texto)
+
+    if fecha > date.today():
+        raise DatoInvalidoError(">> Error: la fecha de nacimiento no puede ser futura.")
+
+    return fecha

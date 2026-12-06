@@ -1,6 +1,8 @@
 import sys
 
 from agendalo.clinica import Clinica
+from agendalo.hu01 import datos_ejemplo as datos_hu01
+from agendalo.hu01.pantalla import pantalla_registrar_paciente
 from agendalo.hu02 import datos_ejemplo as datos_hu02
 from agendalo.hu02.pantalla import pantalla_registrar_medico
 from agendalo.hu03 import datos_ejemplo as datos_hu03
@@ -19,6 +21,7 @@ TEXTO_INICIO = """===== AGÉNDALO =====
 0. Salir"""
 
 TEXTO_MENU_ADMISION = """===== MENÚ ADMISIÓN =====
+1. Registrar paciente
 3. Reservar cita
 4. Reprogramar cita
 5. Cancelar cita
@@ -32,6 +35,7 @@ TEXTO_MENU_ADMINISTRADOR = """===== MENÚ ADMINISTRADOR =====
 0. Volver al inicio"""
 
 MENU_ADMISION = {
+    "1": pantalla_registrar_paciente,
     "3": pantalla_reservar_cita,
     "4": pantalla_reprogramar_cita,
     "5": pantalla_cancelar_cita,
@@ -71,6 +75,7 @@ def cargar_datos_ejemplo(clinica):
 def mostrar_pruebas(clinica):
     """Muestra la prueba automática de cada historia, en orden."""
     print("Prueba automática del sistema.")
+    datos_hu01.mostrar_pruebas(clinica)
     datos_hu02.mostrar_pruebas(clinica)
     datos_hu03.mostrar_pruebas(clinica)
     datos_hu04.mostrar_pruebas(clinica)
