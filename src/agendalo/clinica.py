@@ -14,6 +14,7 @@ ERROR_HORARIO_OCUPADO = ">> Error: horario ocupado. Elija uno de los horarios li
 ERROR_PACIENTE_OCUPADO = ">> Error: el paciente ya tiene una cita a esa hora."
 ERROR_REPROGRAMAR_NO_RESERVADA = '>> Error: solo se reprograman citas en estado "Reservada".'
 ERROR_CANCELAR_NO_RESERVADA = '>> Error: solo se cancelan citas en estado "Reservada".'
+ERROR_SIN_CITAS = ">> El paciente no tiene citas registradas."
 
 
 class Clinica:
@@ -60,6 +61,18 @@ class Clinica:
     def listar_personas(self):
         """Devuelve médicos y pacientes en una sola lista de Persona."""
         return self.medicos + self.pacientes
+
+    def historial_del_paciente(self, paciente):
+        """Devuelve todas las citas del paciente, de cualquier estado, de la más antigua a la más reciente."""
+        historial = []
+        for cita in self.citas:
+            if cita.paciente is paciente:
+                posicion = 0
+                while posicion < len(historial) and historial[posicion].fecha_hora <= cita.fecha_hora:
+                    posicion = posicion + 1
+                historial.insert(posicion, cita)
+
+        return historial
 
     def buscar_cita(self, codigo):
         """Devuelve la cita con ese código, o None si no existe."""

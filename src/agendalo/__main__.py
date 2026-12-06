@@ -11,6 +11,8 @@ from agendalo.hu04 import datos_ejemplo as datos_hu04
 from agendalo.hu04.pantalla import pantalla_reprogramar_cita
 from agendalo.hu05 import datos_ejemplo as datos_hu05
 from agendalo.hu05.pantalla import pantalla_cancelar_cita
+from agendalo.hu06 import datos_ejemplo as datos_hu06
+from agendalo.hu06.pantalla import pantalla_historial_paciente
 
 ERROR_OPCION_MENU = ">> Error: opción no válida. Elija un número del menú."
 
@@ -28,6 +30,7 @@ TEXTO_MENU_ADMISION = """===== MENÚ ADMISIÓN =====
 0. Volver al inicio"""
 
 TEXTO_MENU_MEDICO = """===== MENÚ MÉDICO =====
+6. Consultar historial del paciente
 0. Volver al inicio"""
 
 TEXTO_MENU_ADMINISTRADOR = """===== MENÚ ADMINISTRADOR =====
@@ -41,7 +44,9 @@ MENU_ADMISION = {
     "5": pantalla_cancelar_cita,
 }
 
-MENU_MEDICO = {}
+MENU_MEDICO = {
+    "6": pantalla_historial_paciente,
+}
 
 MENU_ADMINISTRADOR = {
     "2": pantalla_registrar_medico,
@@ -70,6 +75,7 @@ def cargar_datos_ejemplo(clinica):
     datos_hu03.cargar_datos_ejemplo(clinica)
     datos_hu04.cargar_datos_ejemplo(clinica)
     datos_hu05.cargar_datos_ejemplo(clinica)
+    datos_hu06.cargar_datos_ejemplo(clinica)
 
 
 def mostrar_pruebas(clinica):
@@ -80,6 +86,7 @@ def mostrar_pruebas(clinica):
     datos_hu03.mostrar_pruebas(clinica)
     datos_hu04.mostrar_pruebas(clinica)
     datos_hu05.mostrar_pruebas(clinica)
+    datos_hu06.mostrar_pruebas(clinica)
     mostrar_personas(clinica)
 
 

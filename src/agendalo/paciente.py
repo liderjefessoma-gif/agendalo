@@ -25,3 +25,12 @@ class Paciente(Persona):
         if self.fecha_nacimiento > date.today():
             raise DatoInvalidoError(">> Error: la fecha de nacimiento no puede ser futura.")
 
+    def edad(self):
+        """Cálculo: años cumplidos a la fecha de hoy."""
+        hoy = date.today()
+        anios = hoy.year - self.fecha_nacimiento.year
+        if hoy.month < self.fecha_nacimiento.month:
+            anios = anios - 1
+        elif hoy.month == self.fecha_nacimiento.month and hoy.day < self.fecha_nacimiento.day:
+            anios = anios - 1
+        return anios
