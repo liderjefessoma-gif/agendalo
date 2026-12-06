@@ -1,6 +1,7 @@
 from datetime import date, datetime
 
 from agendalo.cita import CANCELADA, RESERVADA, Cita
+from agendalo.excepciones import RegistroDuplicadoError
 
 ERROR_CMP_REPETIDO = ">> Error: el CMP ya está registrado. Ingrese otro CMP."
 ERROR_DNI_REPETIDO = ">> Error: el DNI ya está registrado. Ingrese otro DNI."
@@ -26,7 +27,7 @@ class Clinica:
     def registrar_medico(self, medico):
         """Agrega el médico a la lista, si su CMP todavía está libre."""
         if self.buscar_medico(medico.cmp) is not None:
-            raise ValueError(ERROR_CMP_REPETIDO)
+            raise RegistroDuplicadoError(ERROR_CMP_REPETIDO)
 
         self.medicos.append(medico)
 
@@ -41,7 +42,7 @@ class Clinica:
     def registrar_paciente(self, paciente):
         """Agrega el paciente a la lista, si su DNI todavía está libre."""
         if self.buscar_paciente(paciente.dni) is not None:
-            raise ValueError(ERROR_DNI_REPETIDO)
+            raise RegistroDuplicadoError(ERROR_DNI_REPETIDO)
 
         self.pacientes.append(paciente)
 
