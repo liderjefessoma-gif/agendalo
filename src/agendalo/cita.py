@@ -1,14 +1,18 @@
+from agendalo.excepciones import DatoInvalidoError
 from agendalo.reportable import Reportable
 
 RESERVADA = "Reservada"
 CANCELADA = "Cancelada"
 ATENDIDA = "Atendida"
 
+ERROR_TRANSICION_NO_PERMITIDA = '>> Error: la cita ya no está en estado "Reservada"; no se puede cambiar.'
+
 
 class Cita(Reportable):
     """Una cita de un paciente con un médico, en una fecha y hora.
 
     Relaciones: se asocia con un médico y un paciente (los usa, pero no es su dueña).
+    Transiciones permitidas: Reservada → Cancelada, Reservada → Atendida y Reservada → Reservada con otra fecha.
     """
 
     def __init__(self, codigo, paciente, medico, fecha_hora):
@@ -16,7 +20,32 @@ class Cita(Reportable):
         self.paciente = paciente
         self.medico = medico
         self.fecha_hora = fecha_hora
-        self.estado = RESERVADA
+        self.__estado = RESERVADA
+
+    @property
+    def estado(self):
+        """Devuelve el estado de la cita. Es de solo lectura: cambia solo con cancelar(), reprogramar() o atender()."""
+        return self.__estado
+
+    def revisar_que_este_reservada(self):
+        """Lanza DatoInvalidoError si la cita no está Reservada, porque solo desde ese estado se puede cambiar."""
+        if self.__estado != RESERVADA:
+            raise DatoInvalidoError(ERROR_TRANSICION_NO_PERMITIDA)
+
+    def cancelar(self):
+        """Transición Reservada → Cancelada."""
+        self.revisar_que_este_reservada()
+        self.__estado = CANCELADA
+
+    def reprogramar(self, nueva_fecha_hora):
+        """Transición Reservada → Reservada, con otra fecha y hora."""
+        self.revisar_que_este_reservada()
+        self.fecha_hora = nueva_fecha_hora
+
+    def atender(self):
+        """Transición Reservada → Atendida. Todavía no tiene pantalla: la usarán HU08 y las pruebas."""
+        self.revisar_que_este_reservada()
+        self.__estado = ATENDIDA
 
     def describir(self):
         """Devuelve, por ejemplo: 25/11/2026 09:30 — Dr. Luis Fernández Soto."""

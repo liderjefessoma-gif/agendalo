@@ -1,6 +1,6 @@
 from datetime import datetime, time
 
-from agendalo.cita import ATENDIDA
+from agendalo.cita import ATENDIDA, CANCELADA
 from agendalo.clinica import ERROR_HORARIO_OCUPADO, ERROR_PACIENTE_OCUPADO
 from agendalo.hu03.datos_ejemplo import proximo_martes
 
@@ -16,7 +16,7 @@ def mostrar_pruebas(clinica):
 
     print("----- Una cita Atendida sigue bloqueando su horario -----")
     cita = clinica.reservar_cita(luz, carmen, datetime.combine(martes, time(17, 0)))
-    cita.estado = ATENDIDA
+    cita.atender()
     print(f"{cita.codigo} de Luz con la Dra. Carmen a las 17:00, marcada como {cita.estado}.")
 
     print("Jorge con la Dra. Carmen a las 17:00:")
@@ -30,3 +30,35 @@ def mostrar_pruebas(clinica):
         clinica.reservar_cita(luz, ana_rios, datetime.combine(martes, time(17, 0)))
     except ValueError as error:
         print(error)
+
+    print("----- Transiciones de estado -----")
+    print(f"{cita.codigo} Atendida no se puede cancelar:")
+    try:
+        cita.cancelar()
+    except ValueError as error:
+        print(error)
+
+    print(f"{cita.codigo} Atendida no se puede reprogramar:")
+    try:
+        cita.reprogramar(datetime.combine(martes, time(18, 0)))
+    except ValueError as error:
+        print(error)
+
+    print(f"{cita.codigo} Atendida no se puede atender otra vez:")
+    try:
+        cita.atender()
+    except ValueError as error:
+        print(error)
+
+    cancelada = clinica.buscar_cita("C0003")
+    print(f"{cancelada.codigo} {cancelada.estado} no se puede atender:")
+    try:
+        cancelada.atender()
+    except ValueError as error:
+        print(error)
+
+    print(f"El estado de {cita.codigo} no se cambia por fuera de la clase:")
+    try:
+        cita.estado = CANCELADA
+    except AttributeError:
+        print(f">> Error: el estado es de solo lectura. Sigue siendo {cita.estado}.")

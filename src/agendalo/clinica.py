@@ -181,11 +181,11 @@ class Clinica:
             raise ValueError(ERROR_REPROGRAMAR_NO_RESERVADA)
 
         self.validar_disponibilidad(cita.paciente, cita.medico, nueva_fecha_hora, cita)
-        cita.fecha_hora = nueva_fecha_hora
+        cita.reprogramar(nueva_fecha_hora)
 
     def cancelar_cita(self, cita):
         """Marca la cita como cancelada. No la borra y su horario queda libre."""
         if cita.estado != RESERVADA:
             raise ValueError(ERROR_CANCELAR_NO_RESERVADA)
 
-        cita.estado = CANCELADA
+        cita.cancelar()
