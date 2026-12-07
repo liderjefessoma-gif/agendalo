@@ -6,6 +6,7 @@ from agendalo.excepciones import RegistroDuplicadoError
 ERROR_CMP_REPETIDO = ">> Error: el CMP ya está registrado. Ingrese otro CMP."
 ERROR_DNI_REPETIDO = ">> Error: el DNI ya está registrado. Ingrese otro DNI."
 ERROR_PACIENTE_NO_ENCONTRADO = ">> Error: paciente no encontrado. Verifique el DNI."
+ERROR_SIN_COINCIDENCIAS = ">> Error: ningún paciente coincide con ese nombre."
 ERROR_CITA_NO_ENCONTRADA = ">> Error: cita no encontrada."
 ERROR_FECHA_PASADA = ">> Error: la fecha ya pasó."
 ERROR_DIA_SIN_ATENCION = ">> Error: el médico no atiende ese día."
@@ -57,6 +58,16 @@ class Clinica:
                 return paciente
 
         return None
+
+    def buscar_pacientes_por_nombre(self, texto):
+        """Devuelve la lista de pacientes cuyos nombres o apellidos contienen el texto, sin distinguir mayúsculas."""
+        buscado = texto.strip().lower()
+        encontrados = []
+        for paciente in self.pacientes:
+            if buscado in paciente.nombre_completo().lower():
+                encontrados.append(paciente)
+
+        return encontrados
 
     def listar_personas(self):
         """Devuelve médicos y pacientes en una sola lista de Persona."""

@@ -20,11 +20,11 @@ En Windows (PowerShell): `$env:PYTHONPATH="src"; python -m agendalo`.
 
 ## Preguntas
 
-Cada pregunta empieza en "Consultar historial del paciente", salvo la 5.
+Cada pregunta empieza en "Consultar historial del paciente", salvo la 5 y la 6.
 
 ### 1. ¿Muestra el historial de un paciente con citas?
 
-- En DNI del paciente escribe `45678912`.
+- En DNI o nombre del paciente escribe `45678912`.
 - Deberías ver:
 
 ```
@@ -39,21 +39,21 @@ Tasa de cancelación: 0.0 %
 
 ### 2. ¿Rechaza un DNI mal escrito?
 
-- En DNI del paciente escribe `123`.
+- En DNI o nombre del paciente escribe `123`.
 - Deberías ver:
   - `>> Error: el DNI debe tener 8 dígitos numéricos. Intente de nuevo.`
-  - otra vez `DNI del paciente:`
+  - otra vez `DNI o nombre del paciente:`
 
 ### 3. ¿Avisa si el paciente no está registrado?
 
-- En DNI del paciente escribe `99999999`.
+- En DNI o nombre del paciente escribe `99999999`.
 - Deberías ver:
   - `>> Error: paciente no encontrado. Verifique el DNI.`
-  - otra vez `DNI del paciente:`
+  - otra vez `DNI o nombre del paciente:`
 
 ### 4. ¿Avisa si el paciente no tiene citas?
 
-- En DNI del paciente escribe `47777777`.
+- En DNI o nombre del paciente escribe `47777777`.
 - Deberías ver:
   - `>> Paciente: Rosa Lara Díaz — <edad> años`
   - `>> El paciente no tiene citas registradas.`
@@ -75,3 +75,30 @@ Tasa de cancelación: 0.0 %
 Resumen: 2 citas | Reservadas: 1 | Atendidas: 0 | Canceladas: 1
 Tasa de cancelación: 50.0 %
 ```
+
+### 7. ¿Busca por nombre con un solo resultado?
+
+- En DNI o nombre del paciente escribe `salas`.
+- Deberías ver directamente `>> Paciente: Jorge Salas Medina — <edad> años` y su historial.
+
+### 8. ¿Deja elegir si hay varios pacientes con ese nombre?
+
+- En DNI o nombre del paciente escribe `quispe` (en minúsculas también funciona).
+- Deberías ver:
+
+```
+Pacientes encontrados:
+  1. Ana María Quispe Rojas (DNI 45678912)
+  2. Pedro Quispe Lara (DNI 43333333)
+Elija el número del paciente:
+```
+
+- Escribe `3`: `>> Error: opción no válida. Elija un número de la lista.`
+- Escribe `2`: aparece el historial de Pedro Quispe Lara.
+
+### 9. ¿Avisa si ningún nombre coincide?
+
+- En DNI o nombre del paciente escribe `Gómez`.
+- Deberías ver:
+  - `>> Error: ningún paciente coincide con ese nombre.`
+  - otra vez `DNI o nombre del paciente:`

@@ -1,5 +1,6 @@
-from agendalo.clinica import ERROR_PACIENTE_NO_ENCONTRADO, ERROR_SIN_CITAS
-from agendalo.validaciones import validar_dni
+from agendalo.clinica import ERROR_PACIENTE_NO_ENCONTRADO, ERROR_SIN_CITAS, ERROR_SIN_COINCIDENCIAS
+from agendalo.hu03.pantalla import ERROR_OPCION_LISTA
+from agendalo.validaciones import validar_dni, validar_nombre
 
 
 def mostrar_historial(clinica, paciente):
@@ -28,19 +29,46 @@ def mostrar_historial(clinica, paciente):
     print(f"Tasa de cancelación: {resumen['tasa_cancelacion']:.1f} %")
 
 
-def pantalla_historial_paciente(clinica):
-    """Pide el DNI de un paciente y muestra su historial de citas. Solo está en el menú del médico."""
-    print("===== HISTORIAL DEL PACIENTE =====")
+def elegir_paciente(pacientes):
+    """Muestra los pacientes encontrados, numerados, y devuelve el que el usuario elija."""
+    print("Pacientes encontrados:")
+    numero = 1
+    for paciente in pacientes:
+        print(f"  {numero}. {paciente.describir()}")
+        numero = numero + 1
 
     while True:
+        texto = input("Elija el número del paciente: ").strip()
+        if texto.isdigit() and int(texto) >= 1 and int(texto) <= len(pacientes):
+            return pacientes[int(texto) - 1]
+        print(ERROR_OPCION_LISTA)
+
+
+def pedir_paciente(clinica):
+    """Pide el DNI (8 dígitos) o parte del nombre del paciente, hasta encontrar uno, y lo devuelve."""
+    while True:
         try:
-            dni = validar_dni(input("DNI del paciente: "))
-            paciente = clinica.buscar_paciente(dni)
-            if paciente is not None:
-                break
-            print(ERROR_PACIENTE_NO_ENCONTRADO)
+            texto = input("DNI o nombre del paciente: ").strip()
+            if texto.isdigit():
+                paciente = clinica.buscar_paciente(validar_dni(texto))
+                if paciente is not None:
+                    return paciente
+                print(ERROR_PACIENTE_NO_ENCONTRADO)
+            else:
+                encontrados = clinica.buscar_pacientes_por_nombre(validar_nombre(texto))
+                if len(encontrados) == 1:
+                    return encontrados[0]
+                if len(encontrados) > 1:
+                    return elegir_paciente(encontrados)
+                print(ERROR_SIN_COINCIDENCIAS)
         except ValueError as error:
             print(error)
 
+
+def pantalla_historial_paciente(clinica):
+    """Pide el DNI o el nombre de un paciente y muestra su historial de citas. Solo está en el menú del médico."""
+    print("===== HISTORIAL DEL PACIENTE =====")
+
+    paciente = pedir_paciente(clinica)
     mostrar_historial(clinica, paciente)
     input("Presione Enter para volver al menú.")

@@ -13,11 +13,14 @@
 
 1. En la pantalla de inicio, la persona elige "2. Médico".
 2. Elige "6. Consultar historial del paciente".
-3. El programa pide el DNI del paciente.
-4. Si el DNI está mal escrito o no está registrado:
+3. El programa pide el DNI o parte del nombre del paciente.
+   - Si se escriben solo números, se busca por DNI.
+   - Si no, se busca en los nombres y apellidos, sin distinguir mayúsculas.
+   - Si hay varios pacientes con ese nombre, los lista numerados y pide elegir uno.
+4. Si el DNI está mal escrito, no está registrado o ningún nombre coincide:
    - el programa dice qué está mal;
-   - pide el DNI otra vez.
-5. Con un DNI registrado, muestra:
+   - pide el dato otra vez.
+5. Con el paciente encontrado, muestra:
    - el nombre completo y la edad del paciente;
    - una tabla con sus citas, o un aviso si no tiene ninguna;
    - el total de citas;
@@ -28,7 +31,7 @@
 
 ```
 ===== HISTORIAL DEL PACIENTE =====
-DNI del paciente: 45678912
+DNI o nombre del paciente: 45678912
 >> Paciente: Ana María Quispe Rojas — 36 años
 Fecha       Hora   Médico                   Especialidad      Estado
 08/12/2026  09:00  Luis Fernández Soto      Cardiología       Reservada
@@ -41,12 +44,18 @@ Presione Enter para volver al menú.
 
 ## Reglas
 
-### DNI
+### DNI o nombre
 
-- **Regla:** exactamente 8 números.
+- **Regla:** el DNI tiene exactamente 8 números.
   - Mensaje si no se cumple: `>> Error: el DNI debe tener 8 dígitos numéricos. Intente de nuevo.`
 - **Regla:** el paciente debe estar registrado.
   - Mensaje si no se cumple: `>> Error: paciente no encontrado. Verifique el DNI.`
+- **Regla:** el nombre no puede quedar en blanco.
+  - Mensaje si no se cumple: `>> Error: ingrese nombres y apellidos.`
+- **Regla:** al menos un paciente debe tener ese texto en sus nombres o apellidos.
+  - Mensaje si no se cumple: `>> Error: ningún paciente coincide con ese nombre.`
+- **Regla:** si hay varios, se elige un número de la lista.
+  - Mensaje si no se cumple: `>> Error: opción no válida. Elija un número de la lista.`
 
 ### Citas que se muestran
 
@@ -80,6 +89,7 @@ Tasa de cancelación: 25.0 %
 - **Ana María Quispe Rojas** (DNI 45678912): tiene citas.
 - **Jorge Salas Medina** (DNI 41234567): tiene citas.
 - **Rosa Lara Díaz** (DNI 47777777): no tiene citas; sirve para ver el aviso.
+- **Pedro Quispe Lara** (DNI 43333333): sin citas; con Ana María, sirve para ver varios resultados al buscar "quispe".
 - Los datos se pierden al cerrar el programa.
 
 ## Límite conocido
@@ -88,7 +98,7 @@ Tasa de cancelación: 25.0 %
 
 ## Criterios de aceptación
 
-- Busca al paciente por DNI. Si no existe, muestra el error.
+- Busca al paciente por DNI o por nombre. Si no existe, muestra el error.
 - Lista las citas ordenadas por fecha, con médico, especialidad y estado.
 - Muestra un resumen por estado y la tasa de cancelación del paciente.
 - Solo el rol Médico ve esta opción.
