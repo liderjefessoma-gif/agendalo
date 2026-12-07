@@ -1,4 +1,5 @@
 from agendalo.clinica import ERROR_CMP_REPETIDO
+from agendalo.excepciones import DatoInvalidoError, RegistroDuplicadoError
 from agendalo.medico import DIAS, ESPECIALIDADES, Medico
 from agendalo.validaciones import (
     validar_cmp,
@@ -16,10 +17,12 @@ def pantalla_registrar_medico(clinica):
     while True:
         try:
             cmp = validar_cmp(input("CMP: "))
-            if clinica.buscar_medico(cmp) is None:
-                break
-            print(ERROR_CMP_REPETIDO)
-        except ValueError as error:
+            if clinica.buscar_medico(cmp) is not None:
+                raise RegistroDuplicadoError(ERROR_CMP_REPETIDO)
+            break
+        except DatoInvalidoError as error:
+            print(error)
+        except RegistroDuplicadoError as error:
             print(error)
 
     while True:
@@ -72,12 +75,20 @@ def pantalla_registrar_medico(clinica):
         except ValueError as error:
             print(error)
 
-    medico = Medico(cmp, nombres, apellidos, especialidad, dias, hora_inicio, hora_fin)
-    clinica.registrar_medico(medico)
-    print(f">> Médico registrado: {medico.describir()}")
-    print(f"   CMP: {medico.cmp}")
-    print("   Días de atención:")
-    for letra in medico.dias:
-        print(f"     - {DIAS[letra]}")
-    print(f"   Horario: de {medico.hora_inicio.strftime('%H:%M')} a {medico.hora_fin.strftime('%H:%M')}")
-    input("Presione Enter para volver al menú.")
+    try:
+        medico = Medico(cmp, nombres, apellidos, especialidad, dias, hora_inicio, hora_fin)
+        clinica.registrar_medico(medico)
+    except DatoInvalidoError as error:
+        print(error)
+    except RegistroDuplicadoError as error:
+        print(error)
+    else:
+        print(f">> Médico registrado: {medico.describir()}")
+        print(f"   CMP: {medico.cmp}")
+        print("   Días de atención:")
+        for letra in medico.dias:
+            print(f"     - {DIAS[letra]}")
+        print(f"   Horario: de {medico.hora_inicio.strftime('%H:%M')} a {medico.hora_fin.strftime('%H:%M')}")
+        print(f"   Horas de atención por semana: {medico.horas_semanales():.1f} h")
+    finally:
+        input("Presione Enter para volver al menú.")

@@ -1,5 +1,6 @@
-from datetime import datetime
+from datetime import date, datetime
 
+from agendalo.excepciones import DatoInvalidoError
 from agendalo.medico import DIAS, ESPECIALIDADES
 
 DIGITOS = "0123456789"
@@ -11,11 +12,11 @@ def validar_cmp(texto):
     cmp = texto.strip()
 
     if len(cmp) != 6:
-        raise ValueError(mensaje)
+        raise DatoInvalidoError(mensaje)
 
     for caracter in cmp:
         if caracter not in DIGITOS:
-            raise ValueError(mensaje)
+            raise DatoInvalidoError(mensaje)
 
     return cmp
 
@@ -25,7 +26,7 @@ def validar_nombre(texto):
     nombre = texto.strip()
 
     if nombre == "":
-        raise ValueError(">> Error: ingrese nombres y apellidos.")
+        raise DatoInvalidoError(">> Error: ingrese nombres y apellidos.")
 
     return nombre
 
@@ -35,7 +36,7 @@ def validar_especialidad(texto):
     opcion = texto.strip()
 
     if opcion not in ESPECIALIDADES:
-        raise ValueError(">> Error: opción no válida. Elija un número de la lista.")
+        raise DatoInvalidoError(">> Error: opción no válida. Elija un número de la lista.")
 
     return ESPECIALIDADES[opcion]
 
@@ -46,14 +47,14 @@ def validar_dias(texto):
     letras_ingresadas = texto.upper().split()
 
     if len(letras_ingresadas) == 0:
-        raise ValueError(mensaje)
+        raise DatoInvalidoError(mensaje)
 
     dias_elegidos = []
     for letra in letras_ingresadas:
         if letra not in DIAS:
-            raise ValueError(mensaje)
+            raise DatoInvalidoError(mensaje)
         if letra in dias_elegidos:
-            raise ValueError(mensaje)
+            raise DatoInvalidoError(mensaje)
         dias_elegidos.append(letra)
 
     dias_en_orden = []
@@ -71,13 +72,13 @@ def validar_hora(texto, inicio=None):
     try:
         hora = datetime.strptime(texto.strip(), "%H:%M").time()
     except ValueError:
-        raise ValueError(mensaje_formato)
+        raise DatoInvalidoError(mensaje_formato)
 
     if hora.minute != 0 and hora.minute != 30:
-        raise ValueError(mensaje_formato)
+        raise DatoInvalidoError(mensaje_formato)
 
     if inicio is not None and hora <= inicio:
-        raise ValueError(">> Error: la hora de inicio debe ser menor que la hora de fin.")
+        raise DatoInvalidoError(">> Error: la hora de inicio debe ser menor que la hora de fin.")
 
     return hora
 
@@ -88,11 +89,11 @@ def validar_dni(texto):
     dni = texto.strip()
 
     if len(dni) != 8:
-        raise ValueError(mensaje)
+        raise DatoInvalidoError(mensaje)
 
     for caracter in dni:
         if caracter not in DIGITOS:
-            raise ValueError(mensaje)
+            raise DatoInvalidoError(mensaje)
 
     return dni
 
@@ -102,7 +103,7 @@ def validar_fecha(texto):
     try:
         fecha = datetime.strptime(texto.strip(), "%d/%m/%Y").date()
     except ValueError:
-        raise ValueError(">> Error: la fecha debe tener el formato DD/MM/AAAA.")
+        raise DatoInvalidoError(">> Error: la fecha debe tener el formato DD/MM/AAAA.")
 
     return fecha
 
@@ -117,3 +118,23 @@ def validar_confirmacion(texto):
         return False
 
     raise ValueError(">> Error: responda S o N.")
+
+
+def validar_telefono(texto):
+    """Revisa que el teléfono tenga 9 dígitos y lo devuelve como texto."""
+    telefono = texto.strip()
+
+    if len(telefono) != 9 or not telefono.isdigit():
+        raise DatoInvalidoError(">> Error: el teléfono debe tener 9 dígitos numéricos.")
+
+    return telefono
+
+
+def validar_fecha_nacimiento(texto):
+    """Revisa una fecha DD/MM/AAAA que no sea futura y la devuelve como fecha."""
+    fecha = validar_fecha(texto)
+
+    if fecha > date.today():
+        raise DatoInvalidoError(">> Error: la fecha de nacimiento no puede ser futura.")
+
+    return fecha

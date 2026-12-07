@@ -1,10 +1,12 @@
 from datetime import date, datetime
 
-from agendalo.cita import CANCELADA, RESERVADA, Cita
+from agendalo.cita import ATENDIDA, CANCELADA, RESERVADA, Cita
+from agendalo.excepciones import RegistroDuplicadoError
 
 ERROR_CMP_REPETIDO = ">> Error: el CMP ya está registrado. Ingrese otro CMP."
 ERROR_DNI_REPETIDO = ">> Error: el DNI ya está registrado. Ingrese otro DNI."
 ERROR_PACIENTE_NO_ENCONTRADO = ">> Error: paciente no encontrado. Verifique el DNI."
+ERROR_SIN_COINCIDENCIAS = ">> Error: ningún paciente coincide con ese nombre."
 ERROR_CITA_NO_ENCONTRADA = ">> Error: cita no encontrada."
 ERROR_FECHA_PASADA = ">> Error: la fecha ya pasó."
 ERROR_DIA_SIN_ATENCION = ">> Error: el médico no atiende ese día."
@@ -13,10 +15,14 @@ ERROR_HORARIO_OCUPADO = ">> Error: horario ocupado. Elija uno de los horarios li
 ERROR_PACIENTE_OCUPADO = ">> Error: el paciente ya tiene una cita a esa hora."
 ERROR_REPROGRAMAR_NO_RESERVADA = '>> Error: solo se reprograman citas en estado "Reservada".'
 ERROR_CANCELAR_NO_RESERVADA = '>> Error: solo se cancelan citas en estado "Reservada".'
+ERROR_SIN_CITAS = ">> El paciente no tiene citas registradas."
 
 
 class Clinica:
-    """Guarda en memoria los médicos, los pacientes y las citas."""
+    """Guarda en memoria los médicos, los pacientes y las citas.
+
+    Relaciones: agrega médicos y pacientes (se crean fuera y se registran aquí) y compone las citas (solo reservar_cita las crea).
+    """
 
     def __init__(self):
         self.medicos = []
@@ -26,7 +32,7 @@ class Clinica:
     def registrar_medico(self, medico):
         """Agrega el médico a la lista, si su CMP todavía está libre."""
         if self.buscar_medico(medico.cmp) is not None:
-            raise ValueError(ERROR_CMP_REPETIDO)
+            raise RegistroDuplicadoError(ERROR_CMP_REPETIDO)
 
         self.medicos.append(medico)
 
@@ -41,7 +47,7 @@ class Clinica:
     def registrar_paciente(self, paciente):
         """Agrega el paciente a la lista, si su DNI todavía está libre."""
         if self.buscar_paciente(paciente.dni) is not None:
-            raise ValueError(ERROR_DNI_REPETIDO)
+            raise RegistroDuplicadoError(ERROR_DNI_REPETIDO)
 
         self.pacientes.append(paciente)
 
@@ -53,6 +59,58 @@ class Clinica:
 
         return None
 
+    def buscar_pacientes_por_nombre(self, texto):
+        """Devuelve la lista de pacientes cuyos nombres o apellidos contienen el texto, sin distinguir mayúsculas."""
+        buscado = texto.strip().lower()
+        encontrados = []
+        for paciente in self.pacientes:
+            if buscado in paciente.nombre_completo().lower():
+                encontrados.append(paciente)
+
+        return encontrados
+
+    def listar_personas(self):
+        """Devuelve médicos y pacientes en una sola lista de Persona."""
+        return self.medicos + self.pacientes
+
+    def historial_del_paciente(self, paciente):
+        """Devuelve todas las citas del paciente, de cualquier estado, de la más antigua a la más reciente."""
+        historial = []
+        for cita in self.citas:
+            if cita.paciente is paciente:
+                posicion = 0
+                while posicion < len(historial) and historial[posicion].fecha_hora <= cita.fecha_hora:
+                    posicion = posicion + 1
+                historial.insert(posicion, cita)
+
+        return historial
+
+    def resumen_del_historial(self, paciente):
+        """Cálculo: cuenta las citas del paciente por estado y su tasa de cancelación = canceladas ÷ total × 100."""
+        reservadas = 0
+        atendidas = 0
+        canceladas = 0
+        for cita in self.historial_del_paciente(paciente):
+            if cita.estado == RESERVADA:
+                reservadas = reservadas + 1
+            elif cita.estado == ATENDIDA:
+                atendidas = atendidas + 1
+            elif cita.estado == CANCELADA:
+                canceladas = canceladas + 1
+
+        total = reservadas + atendidas + canceladas
+        tasa_cancelacion = 0
+        if total > 0:
+            tasa_cancelacion = canceladas / total * 100
+
+        return {
+            "total": total,
+            "reservadas": reservadas,
+            "atendidas": atendidas,
+            "canceladas": canceladas,
+            "tasa_cancelacion": tasa_cancelacion,
+        }
+
     def buscar_cita(self, codigo):
         """Devuelve la cita con ese código, o None si no existe."""
         for cita in self.citas:
@@ -62,21 +120,21 @@ class Clinica:
         return None
 
     def medico_ocupado(self, medico, fecha_hora, cita_a_ignorar=None):
-        """Dice si el médico ya tiene una cita reservada en esa fecha y hora."""
+        """Dice si el médico ya tiene una cita no cancelada (Reservada o Atendida) en esa fecha y hora."""
         for cita in self.citas:
             if cita is cita_a_ignorar:
                 continue
-            if cita.estado == RESERVADA and cita.medico is medico and cita.fecha_hora == fecha_hora:
+            if cita.estado != CANCELADA and cita.medico is medico and cita.fecha_hora == fecha_hora:
                 return True
 
         return False
 
     def paciente_ocupado(self, paciente, fecha_hora, cita_a_ignorar=None):
-        """Dice si el paciente ya tiene una cita reservada en esa fecha y hora."""
+        """Dice si el paciente ya tiene una cita no cancelada (Reservada o Atendida) en esa fecha y hora."""
         for cita in self.citas:
             if cita is cita_a_ignorar:
                 continue
-            if cita.estado == RESERVADA and cita.paciente is paciente and cita.fecha_hora == fecha_hora:
+            if cita.estado != CANCELADA and cita.paciente is paciente and cita.fecha_hora == fecha_hora:
                 return True
 
         return False
@@ -134,11 +192,11 @@ class Clinica:
             raise ValueError(ERROR_REPROGRAMAR_NO_RESERVADA)
 
         self.validar_disponibilidad(cita.paciente, cita.medico, nueva_fecha_hora, cita)
-        cita.fecha_hora = nueva_fecha_hora
+        cita.reprogramar(nueva_fecha_hora)
 
     def cancelar_cita(self, cita):
         """Marca la cita como cancelada. No la borra y su horario queda libre."""
         if cita.estado != RESERVADA:
             raise ValueError(ERROR_CANCELAR_NO_RESERVADA)
 
-        cita.estado = CANCELADA
+        cita.cancelar()
