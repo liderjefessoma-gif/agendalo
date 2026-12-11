@@ -68,6 +68,7 @@ Hora de fin (HH:MM): 13:00
      - Jueves
      - Viernes
    Horario: de 08:00 a 13:00
+   Horas de atención por semana: 25.0 h
 Presione Enter para volver al menú.
 ```
 
@@ -128,6 +129,7 @@ Presione Enter para volver al menú.
    Días de atención:
      - <un día por línea>
    Horario: de <hora de inicio> a <hora de fin>
+   Horas de atención por semana: <días de atención × horas de cada día> h
 ```
 
 ## Cómo se muestran las opciones
